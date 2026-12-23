@@ -14,30 +14,11 @@ Tôi đặc tả yêu cầu cho toàn bộ 13 module, rồi đi tiếp sang ki�
 
 ## Từ yêu cầu đến người dùng
 
-```mermaid
-flowchart LR
-    A["Đặc tả yêu cầu<br/>13 module"] --> B["Tài liệu & sơ đồ<br/>SRS · UC · BPMN"]
-    B --> C["Test Case<br/>từ yêu cầu nghiệp vụ"]
-    C --> D["Kiểm thử tự động<br/>Playwright"]
-    D --> E["Hướng dẫn sử dụng"]
-    E --> F["Hỗ trợ người dùng<br/>vận hành phần mềm"]
-    style A fill:#c8371e,color:#fff,stroke:#c8371e
-    style D fill:#c8371e,color:#fff,stroke:#c8371e
-```
+![Vòng công việc BA: đặc tả, tài liệu, test case, kiểm thử Playwright, hướng dẫn sử dụng, hỗ trợ người dùng](img/fb-cycle.svg)
 
 ## Bản đồ 13 module
 
-```mermaid
-flowchart TB
-    FB["FB Automation · 13 module"]
-    FB --> Q["Quản lý tài khoản & trang"]
-    FB --> N["Nội dung & tương tác"]
-    FB --> S["Quét dữ liệu · 8 phân hệ con"]
-    Q --> Q1["Dashboard"] & Q2["Quản lý tài khoản Facebook"] & Q3["Tạo Page hàng loạt"] & Q4["Quản lý Fanpage"] & Q5["Chat Page"] & Q6["Bản quyền phần mềm"]
-    N --> N1["Đăng bài & tương tác tự động"] & N2["Đăng bài, bình luận nhóm & Fanpage"] & N3["Seeding bài viết & Page"]
-    S --> S1["Nhóm: thông tin · thành viên · bài viết"] & S2["Page: thông tin · followers · bài viết"] & S3["Tài khoản đã tương tác bài viết"] & S4["Thông tin profile cá nhân"]
-    style S fill:#c8371e,color:#fff,stroke:#c8371e
-```
+![Bản đồ 13 module FB Automation chia ba nhóm](img/fb-map.svg)
 
 ## Việc tôi làm
 

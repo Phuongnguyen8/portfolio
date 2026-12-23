@@ -16,17 +16,7 @@ Nền tảng trung gian kết nối khách hàng với nghệ sĩ (ca sĩ, DJ, M
 
 Hai bước tô đỏ là lúc nghệ sĩ báo giá và khách chốt đơn bằng đặt cọc.
 
-```mermaid
-flowchart LR
-    A["Chọn nghệ sĩ<br/>một hoặc nhiều"] --> B["Điền thông tin show<br/>địa điểm, ngày giờ, sự kiện"]
-    B --> C["Nghệ sĩ báo giá<br/>trọn gói"]
-    C --> D["Xác nhận & đặt cọc"]
-    D --> E["Giữ lịch"]
-    E --> F["Diễn show"]
-    F --> G["Đánh giá 2 chiều"]
-    style C fill:#c8371e,color:#fff,stroke:#c8371e
-    style D fill:#c8371e,color:#fff,stroke:#c8371e
-```
+![Luồng đặt show: chọn nghệ sĩ, điền thông tin, báo giá, đặt cọc, giữ lịch, diễn show, đánh giá](img/qb-flow.svg)
 
 ## Việc tôi làm
 

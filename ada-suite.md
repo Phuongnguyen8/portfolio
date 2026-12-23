@@ -14,18 +14,9 @@ Mục tiêu nghiệp vụ: mọi PO đều truy được về nhu cầu gốc, k
 
 ## Luồng chứng từ mua hàng
 
-Phần tô đỏ là phạm vi tôi đặc tả.
 
-```mermaid
-flowchart LR
-    A["Nhu cầu<br/>MRP / thủ công"] --> B["Yêu cầu mua hàng"]
-    B -->|duyệt| C["Đơn đặt hàng (PO)"]
-    C -->|giao| D["Nhận hàng<br/>QC kiểm tra"]
-    D --> E["Phiếu nhập kho<br/>Kho"]
-    E --> F["Bản nháp hóa đơn<br/>Kế toán AP"]
-    style B fill:#c8371e,color:#fff,stroke:#c8371e
-    style C fill:#c8371e,color:#fff,stroke:#c8371e
-```
+
+![Luồng chứng từ mua hàng: nhu cầu, yêu cầu mua hàng, đơn đặt hàng, nhận hàng, phiếu nhập kho, bản nháp hóa đơn](img/ada-flow.svg)
 
 ## Việc tôi làm
 
@@ -45,22 +36,7 @@ flowchart LR
 
 ## Vòng đời yêu cầu mua hàng
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> Nhap
-    Nhap --> ChoDuyet: gửi duyệt
-    ChoDuyet --> DaDuyet: phê duyệt
-    ChoDuyet --> TuChoi: từ chối
-    DaDuyet --> DaTaoPO: chuyển PO (toàn bộ hoặc từng phần)
-    DaDuyet --> DaHuy: hủy
-    Nhap: Nháp
-    ChoDuyet: Chờ duyệt
-    DaDuyet: Đã duyệt
-    TuChoi: Từ chối
-    DaTaoPO: Đã tạo PO
-    DaHuy: Đã hủy
-```
+![Vòng đời yêu cầu mua hàng: Nháp, Chờ duyệt, Đã duyệt hoặc Từ chối, Đã tạo PO, Đã hủy](img/ycmh-states.svg)
 
 YCMH đã duyệt có thể chuyển thành PO toàn bộ hoặc từng phần. Hủy YCMH không tự động hủy PO đã tạo.
 
