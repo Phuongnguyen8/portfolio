@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBooking portfolio</title>
+<meta name="claude:search" content="Trang portfolio của một Business Analyst về nền tảng đặt lịch nghệ sĩ QBooking gồm app di động và web quản trị. Có sơ đồ luồng đặt show, ba loại đặt show và bảng các bên tham gia. Nền đá xám, chữ đen, điểm nhấn đỏ gạch, kiểu case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#efebe5);--mute:light-dark(#55524d,#a8a29a);--panel:light-dark(#fff,#221f1c);--line:light-dark(#111,#efebe5);--rule:light-dark(#cfcac2,#3a3531);--acc:light-dark(#c8371e,#ff6a4d);--accbg:#c8371e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:16px}
+h3{font-size:18px;font-weight:700;margin-bottom:10px}
+p{margin:0 0 12px;max-width:68ch}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;align-items:center}
+nav a{flex:none;color:inherit;text-decoration:none;padding:14px 16px;font-weight:500}
+nav a[aria-current]{background:var(--accbg);color:#fff}
+nav a:hover,nav a:focus-visible{outline:2px solid var(--accbg);outline-offset:-2px}
+nav .who{margin-right:auto;font-weight:700;padding-left:0}
+nav a.who[aria-current]{background:none;color:inherit}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(16px,2vw,24px)}
+.card{background:var(--panel);padding:clamp(18px,2.4vw,28px);color:inherit;text-decoration:none;display:flex;flex-direction:column;border-top:4px solid var(--ink)}
+.card:hover,.card:focus-visible{border-top-color:var(--acc);outline:none}
+.card .d{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:8px}
+.card h3{font-size:24px}
+.card ul{margin:0 0 16px;padding-left:18px}
+.card .go{margin-top:auto;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.meta{font-weight:700;color:var(--acc);font-size:17px;margin:12px 0 16px}
+.lead{font-size:17px}
+figure{margin:0}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+svg{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:640px;margin-inline:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--line);border-bottom:1px solid var(--rule)}
+.figs div{padding:18px 16px 18px 0}
+.figs strong{display:block;font-size:clamp(34px,4vw,48px);line-height:1;font-weight:800}
+.figs div:first-child strong{color:var(--acc)}
+.figs span{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.panel{background:var(--panel);padding:clamp(18px,2.4vw,28px)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 42px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;display:grid;place-items:center}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{border-bottom:2px solid var(--line);font-weight:700}
+td:first-child{font-weight:500;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{border:1px solid var(--rule);padding:4px 10px;font-size:14px}
+.sec{border-top:2px solid var(--line)}
+footer{background:var(--ink);color:var(--bg)}
+footer p{max-width:none}
+.note{opacity:.75;font-size:14px}
+@media(max-width:860px){.hero,.cols{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}}
+</style>
+</head>
+<body>
+<nav aria-label="Dự án"><div class="wrap"><a class="who" href="index.html">Nguyễn Thị Phương · BA</a><a href="ada-suite.html">ADA Suite · ERP</a><a href="fb-automation.html">FB Automation</a><a href="qbooking.html" aria-current="page">QBooking</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+<div>
+<h1>QBooking · Đặt lịch nghệ sĩ</h1>
+<div class="meta">12/2025 – 05/2026 · Business Analyst · App di động &amp; web quản trị</div>
+<p class="lead">Nền tảng trung gian kết nối khách hàng với nghệ sĩ (ca sĩ, DJ, MC), gồm ứng dụng di động Flutter và trang quản trị web.</p>
+<p>Đây là dự án tôi làm việc trực tiếp với khách hàng: nghe nhu cầu, xác định phạm vi, chuyển thành yêu cầu nghiệp vụ và dựng prototype trên Figma để trực quan hóa luồng.</p>
+</div>
+<figure><svg viewBox="0 0 660 380" role="img" aria-label="Luồng đặt show chính của QBooking: chọn nghệ sĩ, điền thông tin show, nghệ sĩ báo giá, khách xác nhận và đặt cọc, giữ lịch, diễn show, đánh giá hai chiều."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect width="660" height="380" fill="var(--panel)"/>
+<text x="24" y="38" font-size="15" font-weight="700" fill="currentColor">Luồng đặt show chính</text>
+<text x="24" y="58" font-size="12" fill="var(--mute)">Từ lúc khách chọn nghệ sĩ đến khi hai bên đánh giá</text>
+<rect x="24" y="96" width="170" height="62" fill="var(--panel)" stroke="currentColor"/><text x="109.0" y="122.0" text-anchor="middle" font-size="13" fill="currentColor">Chọn nghệ sĩ</text><text x="109.0" y="140.0" text-anchor="middle" font-size="11" fill="var(--mute)">một hoặc nhiều</text>
+<rect x="244" y="96" width="170" height="62" fill="var(--panel)" stroke="currentColor"/><text x="329.0" y="122.0" text-anchor="middle" font-size="13" fill="currentColor">Điền thông tin show</text><text x="329.0" y="140.0" text-anchor="middle" font-size="11" fill="var(--mute)">địa điểm, ngày giờ, sự kiện</text>
+<rect x="464" y="96" width="170" height="62" fill="var(--accbg)"/><text x="549.0" y="122.0" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">Nghệ sĩ báo giá</text><text x="549.0" y="140.0" text-anchor="middle" font-size="11" fill="#fff">trọn gói</text>
+<rect x="464" y="206" width="170" height="62" fill="var(--accbg)"/><text x="549.0" y="241.0" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">Xác nhận & đặt cọc</text>
+<rect x="244" y="206" width="170" height="62" fill="var(--panel)" stroke="currentColor"/><text x="329.0" y="241.0" text-anchor="middle" font-size="13" fill="currentColor">Giữ lịch</text>
+<rect x="24" y="206" width="170" height="62" fill="var(--panel)" stroke="currentColor"/><text x="109.0" y="241.0" text-anchor="middle" font-size="13" fill="currentColor">Diễn show</text>
+<rect x="24" y="306" width="170" height="52" fill="var(--panel)" stroke="currentColor"/><text x="109.0" y="336.0" text-anchor="middle" font-size="13" fill="currentColor">Đánh giá 2 chiều</text>
+<line x1="194" y1="127" x2="240" y2="127" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/><line x1="414" y1="127" x2="460" y2="127" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/><line x1="549" y1="158" x2="549" y2="202" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/><line x1="464" y1="237" x2="418" y2="237" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/><line x1="244" y1="237" x2="198" y2="237" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/><line x1="109" y1="268" x2="109" y2="302" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+</svg><figcaption>Hai bước tô đỏ là lúc nghệ sĩ báo giá và khách chốt đơn bằng đặt cọc.</figcaption></figure>
+</div></header>
+
+<section class="band"><div class="wrap">
+<div class="figs"><div><strong>7</strong><span>module đặc tả</span></div><div><strong>3</strong><span>loại đặt show: lẻ, combo, yêu cầu riêng</span></div><div><strong>4</strong><span>nhóm người dùng chính</span></div><div><strong>2</strong><span>nền tảng: app di động và web quản trị</span></div></div>
+</div></section>
+
+<section class="band sec"><div class="wrap cols">
+<div><h2>Việc tôi làm</h2>
+<ol class="steps"><li>Trực tiếp trao đổi với khách hàng để khai thác và làm rõ yêu cầu.</li><li>Phân tích quy trình hiện tại (As-is) và đề xuất quy trình tương lai (To-be) cho nghiệp vụ quản lý nghệ sĩ.</li><li>Đặc tả yêu cầu cho 7 module: Đăng nhập, Tìm kiếm, Đặt lịch, Báo giá, Thanh toán, Chat và Thông báo.</li><li>Tự thiết kế prototype giao diện trên Figma để trực quan hóa luồng nghiệp vụ.</li><li>Rà soát tài liệu đặc tả và giao diện Admin, phát hiện các điểm thiếu hoặc chưa nhất quán trong yêu cầu.</li></ol>
+</div>
+<div class="panel"><h3>Ba loại đặt show</h3>
+<p><b>Đặt lẻ:</b> khách đặt một nghệ sĩ.</p>
+<p><b>Combo:</b> đặt nhiều nghệ sĩ cùng lúc (DJ, ca sĩ, MC). Combo có thành viên bắt buộc; nếu thành viên bắt buộc từ chối thì cả combo không thành công.</p>
+<p><b>Yêu cầu riêng:</b> khách muốn nghệ sĩ chưa có trên hệ thống thì gửi yêu cầu, quản trị viên liên hệ nghệ sĩ thay khách.</p>
+<div class="tags"><span>Requirement Elicitation</span><span>As-is / To-be</span><span>Figma prototype</span><span>Đặc tả module</span><span>Review</span></div>
+</div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Các bên tham gia</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Nhóm</th><th>Nền tảng</th><th>Vai trò chính</th></tr></thead><tbody><tr><td>Khách hàng</td><td>App di động</td><td>Tìm và chọn nghệ sĩ, đặt show, thanh toán, đánh giá.</td></tr><tr><td>Nghệ sĩ</td><td>App di động</td><td>Đăng ký hồ sơ, báo giá, nhận hoặc từ chối show, quản lý lịch và doanh thu.</td></tr><tr><td>Công ty quản lý</td><td>App di động</td><td>Quản lý nhiều nghệ sĩ, điều phối và thao tác thay nghệ sĩ.</td></tr><tr><td>Quản trị viên</td><td>Web quản trị</td><td>Duyệt, quản trị, cấu hình và chăm sóc người dùng.</td></tr></tbody></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>Nguyễn Thị Phương</b> · Business Analyst · CTCP Tập đoàn Công nghệ ADA GROUP · 0352581964 · phuongnguyenthi020805@gmail.com</p>
+<p class="note">Tài liệu chi tiết của dự án thuộc về công ty và khách hàng, nên trang này chỉ trình bày phạm vi, cách làm và các con số tổng hợp.</p>
+</div></footer>
+</body>
+</html>
