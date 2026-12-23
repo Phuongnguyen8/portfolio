@@ -3,7 +3,7 @@
 <text x="24" y="38" font-size="15" font-weight="700" fill="#111111">Từ yêu cầu đến người dùng</text>
 <text x="24" y="58" font-size="12" fill="#55524d">Vòng công việc BA tôi đảm nhận cho 13 module</text>
 <rect x="24" y="100" width="170" height="70" fill="#c8371e"/><text x="109.0" y="130.0" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">Đặc tả yêu cầu</text><text x="109.0" y="148.0" text-anchor="middle" font-size="11" fill="#fff">13 module</text>
-<rect x="244" y="100" width="170" height="70" fill="#ffffff" stroke="#111111"/><text x="329.0" y="130.0" text-anchor="middle" font-size="13" fill="#111111">Tài liệu & sơ đồ</text><text x="329.0" y="148.0" text-anchor="middle" font-size="11" fill="#55524d">SRS · UC · BPMN</text>
+<rect x="244" y="100" width="170" height="70" fill="#ffffff" stroke="#111111"/><text x="329.0" y="130.0" text-anchor="middle" font-size="13" fill="#111111">Tài liệu &amp; sơ đồ</text><text x="329.0" y="148.0" text-anchor="middle" font-size="11" fill="#55524d">SRS · UC · BPMN</text>
 <rect x="464" y="100" width="170" height="70" fill="#ffffff" stroke="#111111"/><text x="549.0" y="130.0" text-anchor="middle" font-size="13" fill="#111111">Test Case</text><text x="549.0" y="148.0" text-anchor="middle" font-size="11" fill="#55524d">từ yêu cầu nghiệp vụ</text>
 <rect x="464" y="240" width="170" height="70" fill="#c8371e"/><text x="549.0" y="270.0" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">Kiểm thử tự động</text><text x="549.0" y="288.0" text-anchor="middle" font-size="11" fill="#fff">Playwright</text>
 <rect x="244" y="240" width="170" height="70" fill="#ffffff" stroke="#111111"/><text x="329.0" y="279.0" text-anchor="middle" font-size="13" fill="#111111">Hướng dẫn sử dụng</text>
